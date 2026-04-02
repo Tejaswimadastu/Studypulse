@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StudyPulse AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("user")){
+  window.location.href = "login.html";
+}
+</script>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>🚀 StudyPulse</h2>
+  <div class="nav-right">
+    <span id="username"></span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <h1>Study Smarter,<br> Not Harder 📚</h1>
+    <p>AI-powered system that predicts your best study time.</p>
+
+    <div class="dashboard-box">
+      <h3>📊 Last Score</h3>
+      <p id="lastScore">No data</p>
+    </div>
+
+    <div class="dashboard-box">
+      <h3>📈 History</h3>
+      <p id="history">No history</p>
+    </div>
+
+    <div class="dashboard-box">
+      <h3>🌟 Daily Tip</h3>
+      <p id="dailyTip"></p>
+    </div>
+
+    <button onclick="clearData()">🧹 Clear History</button>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="card">
+      <h3>⚡ Predict Now</h3>
+
+      <input id="hour" placeholder="Hour (0-23)">
+      <input id="energy" placeholder="Energy (1-10)">
+      <input id="focus" placeholder="Focus (1-10)">
+      <input id="difficulty" placeholder="Difficulty (1-5)">
+      <input id="sleep" placeholder="Sleep hours">
+
+      <button onclick="predict()">📊 Predict</button>
+      <button onclick="bestTime()">🔥 Find Best Time</button>
+
+      <div id="loading" style="display:none;">⏳ Predicting...</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OUTPUT -->
+<div class="output">
+  <h2 id="result"></h2>
+  <h3 id="burnout"></h3>
+
+  <!-- PROGRESS BAR -->
+  <div style="width:80%; margin:auto;">
+    <div style="background:#ccc; height:10px; border-radius:5px;">
+      <div id="bar" style="height:10px; width:0%; background:#00ffcc;"></div>
+    </div>
+  </div>
+</div>
+
+<canvas id="chart"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>

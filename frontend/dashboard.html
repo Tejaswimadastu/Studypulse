@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StudyPulse Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>📊 StudyPulse Dashboard</h1>
+
+<div class="card">
+  <input id="hour" placeholder="Hour (0-23)">
+  <input id="energy" placeholder="Energy (1-10)">
+  <input id="focus" placeholder="Focus (1-10)">
+  <input id="difficulty" placeholder="Difficulty (1-5)">
+  <input id="sleep" placeholder="Sleep">
+
+  <button onclick="predict()">Predict</button>
+  <button onclick="bestTime()">Find Best Time</button>
+</div>
+
+<h2 id="result"></h2>
+<h3 id="burnout"></h3>
+
+<canvas id="chart"></canvas>
+
+<button onclick="logout()">Logout</button>
+
+<script src="script.js"></script>
+</body>
+</html>
